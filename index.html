@@ -13,9 +13,9 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --warm: #fb923c;
       --rain: #60a5fa;
+      --warm: #fb923c;
+      --green: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +29,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -43,7 +43,7 @@
     }
 
     .title h1 {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -58,15 +58,15 @@
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -80,22 +80,81 @@
 
     .card-label {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 8px;
     }
 
     .card-value {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .card-sub {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       margin-top: 6px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .day-card {
+      background: #161f33;
+      border: 1px solid #243047;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .day-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      text-transform: capitalize;
+    }
+
+    .day-temp {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .day-temp .min { color: var(--accent); }
+    .day-temp .max { color: var(--warm); }
+
+    .day-rain {
+      color: var(--rain);
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+    }
+
+    .day-wind {
+      color: var(--muted);
+      font-size: 0.78rem;
     }
 
     .charts-grid {
@@ -111,76 +170,27 @@
       }
     }
 
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .section-title span {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 400;
-    }
-
     .chart-wrap {
       position: relative;
-      height: 280px;
+      height: 290px;
       width: 100%;
-    }
-
-    .windy-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .windy-btn {
-      background: #1f2937;
-      color: var(--text);
-      border: 1px solid #374151;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .windy-btn:hover,
-    .windy-btn.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .map-frame {
-      width: 100%;
-      height: 440px;
-      border: 0;
-      border-radius: 12px;
-      background: #0f172a;
     }
 
     .table-wrap {
       overflow-x: auto;
-      max-height: 400px;
+      max-height: 440px;
       overflow-y: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--card-border);
       white-space: nowrap;
     }
@@ -191,13 +201,18 @@
       background: #161f33;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .rain-pill {
+      color: #93c5fd;
+      font-weight: 600;
     }
 
     footer {
@@ -215,20 +230,25 @@
         <h1>Previsão do Tempo — Juiz de Fora (MG)</h1>
         <p id="subtitulo">Carregando dados do modelo WeatherNext 3...</p>
       </div>
-      <div class="badge" id="badge-rodada">WeatherNext 3 • BigQuery</div>
+      <div class="badge" id="badge-rodada">WeatherNext 3 (0.1°)</div>
     </header>
 
     <!-- Cards de destaque -->
     <div class="grid-cards">
       <div class="card">
-        <div class="card-label">Próxima Temperatura</div>
+        <div class="card-label">Temperatura (Próx. Hora)</div>
         <div class="card-value" id="card-temp">-- °C</div>
-        <div class="card-sub" id="card-temp-faixa">Faixa p10–p90: --</div>
+        <div class="card-sub" id="card-temp-faixa">p10–p90: --</div>
       </div>
       <div class="card">
         <div class="card-label">Máxima / Mínima (24h)</div>
         <div class="card-value" id="card-max-min">-- / --</div>
-        <div class="card-sub">Próximas 24 horas</div>
+        <div class="card-sub" id="card-sensacao">Sensação aprox.: -- °C</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Chuva Acumulada (24h)</div>
+        <div class="card-value" id="card-chuva" style="color: var(--rain);">-- mm</div>
+        <div class="card-sub" id="card-chuva-p90">Cenário alto (p90): -- mm</div>
       </div>
       <div class="card">
         <div class="card-label">Umidade Estimada</div>
@@ -238,16 +258,25 @@
       <div class="card">
         <div class="card-label">Vento Médio (10m)</div>
         <div class="card-value" id="card-vento">-- km/h</div>
-        <div class="card-sub">Modelo WeatherNext 3</div>
+        <div class="card-sub" id="card-vento-p90">Pico (p90): -- km/h</div>
       </div>
     </div>
 
-    <!-- Gráfico principal: Temperatura -->
+    <!-- Resumo por dia -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="section-title">
+        Resumo Diário
+        <span>Mínima, máxima, acumulado de chuva e vento médio por dia (BRT)</span>
+      </div>
+      <div class="days-grid" id="resumo-dias"></div>
+    </div>
+
+    <!-- Gráfico de Temperatura -->
     <div class="charts-grid">
       <div class="card">
         <div class="section-title">
           Temperatura Prevista (°C)
-          <span>Linha principal com faixa de incerteza (p10 – p90)</span>
+          <span>Média, mediana (p50) e faixa de incerteza (p10 – p90)</span>
         </div>
         <div class="chart-wrap">
           <canvas id="graficoTemp"></canvas>
@@ -255,7 +284,20 @@
       </div>
     </div>
 
-    <!-- Gráficos secundários: Umidade/Chuva e Vento -->
+    <!-- Gráfico de Precipitação -->
+    <div class="charts-grid">
+      <div class="card">
+        <div class="section-title">
+          Precipitação Prevista (mm/hora)
+          <span>Média prevista e cenário mais chuvoso (p90)</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="graficoChuva"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráficos de Umidade e Vento -->
     <div class="charts-grid two-col">
       <div class="card">
         <div class="section-title">
@@ -269,33 +311,12 @@
       <div class="card">
         <div class="section-title">
           Vento Previsto (km/h)
-          <span>Velocidade média a 10 metros</span>
+          <span>Média e pico provável (p90) a 10 metros</span>
         </div>
         <div class="chart-wrap">
           <canvas id="graficoVento"></canvas>
         </div>
       </div>
-    </div>
-
-    <!-- Mapa interativo estilo Windy -->
-    <div class="card" style="margin-bottom: 24px;">
-      <div class="section-title">
-        Mapa Meteorológico Interativo (Região de Juiz de Fora)
-        <span>Camadas em tempo real estilo Windy</span>
-      </div>
-      <div class="windy-controls">
-        <button class="windy-btn active" onclick="mudarCamada('rain', this)">Chuva</button>
-        <button class="windy-btn" onclick="mudarCamada('wind', this)">Vento</button>
-        <button class="windy-btn" onclick="mudarCamada('temp', this)">Temperatura</button>
-        <button class="windy-btn" onclick="mudarCamada('clouds', this)">Nuvens</button>
-        <button class="windy-btn" onclick="mudarCamada('thunder', this)">Tempestade</button>
-      </div>
-      <iframe
-        id="windy-frame"
-        class="map-frame"
-        src="https://embed.windy.com/embed2.html?lat=-21.76&lon=-43.35&detailLat=-21.76&detailLon=-43.35&width=100%25&height=440&zoom=8&level=surface&overlay=rain&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
-        allowfullscreen>
-      </iframe>
     </div>
 
     <!-- Tabela detalhada -->
@@ -309,11 +330,14 @@
           <thead>
             <tr>
               <th>Data / Hora (BRT)</th>
-              <th>Temperatura</th>
-              <th>Faixa (p10 – p90)</th>
-              <th>Orvalho</th>
+              <th>Temp.</th>
+              <th>Faixa (p10–p90)</th>
+              <th>Chuva (mm/h)</th>
+              <th>Chuva p90</th>
               <th>Umidade</th>
+              <th>Orvalho</th>
               <th>Vento</th>
+              <th>Vento p90</th>
             </tr>
           </thead>
           <tbody id="tabela-corpo"></tbody>
@@ -322,21 +346,22 @@
     </div>
 
     <footer>
-      Dados horários: Google WeatherNext 3 (BigQuery) • Mapa interativo: Windy • Atualização automática via GitHub Actions
+      Fonte: Google WeatherNext 3 (BigQuery `weathernext_3_0_0_0p1deg`) • Atualização automática via GitHub Actions
     </footer>
   </div>
 
   <script>
-    function calcularUmidade(tempC, orvalhoC) {
-      if (tempC == null || orvalhoC == null) return null;
-      const a = 17.625, b = 243.04;
-      const num = Math.exp((a * orvalhoC) / (b + orvalhoC));
-      const den = Math.exp((a * tempC) / (b + tempC));
-      return Math.min(100, Math.max(0, Math.round((num / den) * 100)));
+    function parseDataSegura(str) {
+      if (!str) return null;
+      let s = String(str).trim().replace(" ", "T");
+      if (/[+-]\d{2}$/.test(s)) s += ":00";
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
     }
 
-    function formatarHoraBRT(isoStr) {
-      const d = new Date(isoStr.replace(" ", "T"));
+    function formatarHoraBRT(str) {
+      const d = parseDataSegura(str);
+      if (!d) return str;
       return d.toLocaleString("pt-BR", {
         timeZone: "America/Sao_Paulo",
         day: "2-digit",
@@ -346,11 +371,30 @@
       });
     }
 
-    function mudarCamada(camada, btn) {
-      document.querySelectorAll(".windy-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const frame = document.getElementById("windy-frame");
-      frame.src = `https://embed.windy.com/embed2.html?lat=-21.76&lon=-43.35&detailLat=-21.76&detailLon=-43.35&width=100%25&height=440&zoom=8&level=surface&overlay=${camada}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+    function chaveDiaBRT(str) {
+      const d = parseDataSegura(str);
+      if (!d) return "Dia";
+      return d.toLocaleDateString("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        weekday: "short",
+        day: "2-digit",
+        month: "2-digit"
+      });
+    }
+
+    function calcularUmidade(tempC, orvalhoC) {
+      if (tempC == null || orvalhoC == null) return null;
+      const a = 17.625, b = 243.04;
+      const num = Math.exp((a * orvalhoC) / (b + orvalhoC));
+      const den = Math.exp((a * tempC) / (b + tempC));
+      return Math.min(100, Math.max(0, Math.round((num / den) * 100)));
+    }
+
+    function calcularSensacao(tempC, umid, ventoKmh) {
+      if (tempC == null || umid == null) return tempC;
+      const e = (umid / 100) * 6.105 * Math.exp((17.27 * tempC) / (237.7 + tempC));
+      const ws = (ventoKmh ?? 0) / 3.6;
+      return (tempC + 0.33 * e - 0.70 * ws - 4.00).toFixed(1);
     }
 
     async function carregarDados() {
@@ -359,30 +403,55 @@
         const dados = await res.json();
         if (!dados.length) throw new Error("Arquivo vazio");
 
-        const initFormatado = formatarHoraBRT(dados[0].init_time);
-        document.getElementById("subtitulo").textContent = `Última rodada do modelo: ${initFormatado} (BRT)`;
-        document.getElementById("badge-rodada").textContent = `${dados.length} horas previstas`;
+        document.getElementById("subtitulo").textContent =
+          `Última rodada do modelo: ${formatarHoraBRT(dados[0].init_time)} (BRT)`;
+        document.getElementById("badge-rodada").textContent =
+          `${dados.length} horas previstas`;
 
-        const primeiro = dados[0];
+        const p = dados[0];
         const prox24 = dados.slice(0, 24);
         const temps24 = prox24.map(d => d.temp_c);
-        const max24 = Math.max(...temps24).toFixed(1);
-        const min24 = Math.min(...temps24).toFixed(1);
-        const umidAtual = calcularUmidade(primeiro.temp_c, primeiro.orvalho_c);
+        const chuva24 = prox24.reduce((s, d) => s + (d.chuva_mm ?? 0), 0);
+        const chuva24P90 = prox24.reduce((s, d) => s + (d.chuva_p90_mm ?? 0), 0);
+        const umidAtual = calcularUmidade(p.temp_c, p.orvalho_c);
+        const sensacao = calcularSensacao(p.temp_c, umidAtual, p.vento_kmh);
 
-        document.getElementById("card-temp").textContent = `${primeiro.temp_c} °C`;
-        document.getElementById("card-temp-faixa").textContent = `Faixa p10–p90: ${primeiro.temp_p10_c}° a ${primeiro.temp_p90_c}°`;
-        document.getElementById("card-max-min").textContent = `${max24}° / ${min24}°`;
+        document.getElementById("card-temp").textContent = `${p.temp_c} °C`;
+        document.getElementById("card-temp-faixa").textContent = `p10–p90: ${p.temp_p10_c}° a ${p.temp_p90_c}°`;
+        document.getElementById("card-max-min").textContent = `${Math.max(...temps24).toFixed(1)}° / ${Math.min(...temps24).toFixed(1)}°`;
+        document.getElementById("card-sensacao").textContent = `Sensação aprox.: ${sensacao} °C`;
+        document.getElementById("card-chuva").textContent = p.chuva_mm != null ? `${chuva24.toFixed(1)} mm` : "--";
+        document.getElementById("card-chuva-p90").textContent = p.chuva_p90_mm != null ? `Cenário alto (p90): ${chuva24P90.toFixed(1)} mm` : "Rode o Actions para atualizar";
         document.getElementById("card-umidade").textContent = umidAtual !== null ? `${umidAtual}%` : "--";
-        document.getElementById("card-orvalho").textContent = `Orvalho: ${primeiro.orvalho_c} °C`;
-        document.getElementById("card-vento").textContent = primeiro.vento_kmh != null ? `${primeiro.vento_kmh} km/h` : "--";
+        document.getElementById("card-orvalho").textContent = `Orvalho: ${p.orvalho_c} °C`;
+        document.getElementById("card-vento").textContent = p.vento_kmh != null ? `${p.vento_kmh} km/h` : "--";
+        document.getElementById("card-vento-p90").textContent = p.vento_p90_kmh != null ? `Pico (p90): ${p.vento_p90_kmh} km/h` : "--";
+
+        // Resumo por dia
+        const grupos = {};
+        dados.forEach(d => {
+          const k = chaveDiaBRT(d.forecast_time);
+          if (!grupos[k]) grupos[k] = [];
+          grupos[k].push(d);
+        });
+
+        document.getElementById("resumo-dias").innerHTML = Object.entries(grupos).map(([dia, lista]) => {
+          const ts = lista.map(x => x.temp_c);
+          const minT = Math.min(...ts).toFixed(1);
+          const maxT = Math.max(...ts).toFixed(1);
+          const ch = lista.reduce((s, x) => s + (x.chuva_mm ?? 0), 0).toFixed(1);
+          const vMed = (lista.reduce((s, x) => s + (x.vento_kmh ?? 0), 0) / lista.length).toFixed(1);
+          return `
+            <div class="day-card">
+              <div class="day-name">${dia}</div>
+              <div class="day-temp"><span class="min">${minT}°</span> / <span class="max">${maxT}°</span></div>
+              <div class="day-rain">Chuva: ${ch} mm</div>
+              <div class="day-wind">Vento: ${vMed} km/h</div>
+            </div>
+          `;
+        }).join("");
 
         const labels = dados.map(d => formatarHoraBRT(d.forecast_time));
-        const temps = dados.map(d => d.temp_c);
-        const p10 = dados.map(d => d.temp_p10_c);
-        const p90 = dados.map(d => d.temp_p90_c);
-        const umidades = dados.map(d => calcularUmidade(d.temp_c, d.orvalho_c));
-        const ventos = dados.map(d => d.vento_kmh ?? null);
 
         // Gráfico de Temperatura
         new Chart(document.getElementById("graficoTemp"), {
@@ -392,28 +461,26 @@
             datasets: [
               {
                 label: "Máx Provável (p90)",
-                data: p90,
+                data: dados.map(d => d.temp_p90_c),
                 borderColor: "rgba(251, 146, 60, 0.35)",
                 borderWidth: 1,
                 borderDash: [4, 4],
                 pointRadius: 0,
-                fill: false,
                 tension: 0.35
               },
               {
                 label: "Temperatura Média (°C)",
-                data: temps,
+                data: dados.map(d => d.temp_c),
                 borderColor: "#fb923c",
                 backgroundColor: "rgba(251, 146, 60, 0.14)",
                 borderWidth: 2.5,
                 pointRadius: 0,
-                pointHoverRadius: 5,
                 fill: "-1",
                 tension: 0.35
               },
               {
                 label: "Mín Provável (p10)",
-                data: p10,
+                data: dados.map(d => d.temp_p10_c),
                 borderColor: "rgba(56, 189, 248, 0.45)",
                 borderWidth: 1,
                 borderDash: [4, 4],
@@ -436,16 +503,52 @@
           }
         });
 
+        // Gráfico de Chuva
+        new Chart(document.getElementById("graficoChuva"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Chuva Média (mm/h)",
+                data: dados.map(d => d.chuva_mm ?? 0),
+                backgroundColor: "rgba(96, 165, 250, 0.85)",
+                borderRadius: 4
+              },
+              {
+                label: "Cenário Alto p90 (mm/h)",
+                data: dados.map(d => d.chuva_p90_mm ?? 0),
+                backgroundColor: "rgba(129, 140, 248, 0.35)",
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: "#d1d5db" } } },
+            scales: {
+              x: { ticks: { color: "#9ca3af", maxTicksLimit: 10 }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: "#9ca3af", callback: v => v + " mm" }, grid: { color: "rgba(255,255,255,0.06)" } }
+            }
+          }
+        });
+
         // Gráfico de Umidade
         new Chart(document.getElementById("graficoUmidade"), {
-          type: "bar",
+          type: "line",
           data: {
             labels,
             datasets: [{
               label: "Umidade (%)",
-              data: umidades,
-              backgroundColor: "rgba(96, 165, 250, 0.65)",
-              borderRadius: 4
+              data: dados.map(d => calcularUmidade(d.temp_c, d.orvalho_c)),
+              borderColor: "#34d399",
+              backgroundColor: "rgba(52, 211, 153, 0.14)",
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: true,
+              tension: 0.35
             }]
           },
           options: {
@@ -464,21 +567,34 @@
           type: "line",
           data: {
             labels,
-            datasets: [{
-              label: "Vento (km/h)",
-              data: ventos,
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.15)",
-              borderWidth: 2,
-              pointRadius: 0,
-              fill: true,
-              tension: 0.35
-            }]
+            datasets: [
+              {
+                label: "Vento Médio (km/h)",
+                data: dados.map(d => d.vento_kmh ?? null),
+                borderColor: "#38bdf8",
+                backgroundColor: "rgba(56, 189, 248, 0.15)",
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: true,
+                tension: 0.35
+              },
+              {
+                label: "Pico p90 (km/h)",
+                data: dados.map(d => d.vento_p90_kmh ?? null),
+                borderColor: "rgba(244, 114, 182, 0.7)",
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                pointRadius: 0,
+                fill: false,
+                tension: 0.35
+              }
+            ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: "#d1d5db" } } },
             scales: {
               x: { ticks: { color: "#9ca3af", maxTicksLimit: 6 }, grid: { display: false } },
               y: { beginAtZero: true, ticks: { color: "#9ca3af", callback: v => v + " km/h" }, grid: { color: "rgba(255,255,255,0.06)" } }
@@ -487,17 +603,19 @@
         });
 
         // Tabela
-        const tbody = document.getElementById("tabela-corpo");
-        tbody.innerHTML = dados.map(d => {
+        document.getElementById("tabela-corpo").innerHTML = dados.map(d => {
           const u = calcularUmidade(d.temp_c, d.orvalho_c);
           return `
             <tr>
               <td>${formatarHoraBRT(d.forecast_time)}</td>
               <td><strong>${d.temp_c} °C</strong></td>
               <td>${d.temp_p10_c}° a ${d.temp_p90_c}°</td>
-              <td>${d.orvalho_c} °C</td>
+              <td class="rain-pill">${d.chuva_mm != null ? d.chuva_mm + " mm" : "--"}</td>
+              <td>${d.chuva_p90_mm != null ? d.chuva_p90_mm + " mm" : "--"}</td>
               <td>${u !== null ? u + "%" : "--"}</td>
+              <td>${d.orvalho_c} °C</td>
               <td>${d.vento_kmh != null ? d.vento_kmh + " km/h" : "--"}</td>
+              <td>${d.vento_p90_kmh != null ? d.vento_p90_kmh + " km/h" : "--"}</td>
             </tr>
           `;
         }).join("");
