@@ -1,0 +1,42 @@
+name: Atualizar Previsao Juiz de Fora
+
+on:
+  schedule:
+    - cron: "0 9,21 * * *" # Roda às 06:00 e 18:00 (horário de Brasília)
+  workflow_dispatch: # Permite rodar manualmente com 1 clique
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar bibliotecas
+        run: pip install google-cloud-bigquery
+
+      - name: Criar arquivo de credencial temporário
+        run: echo '${{ secrets.GCP_SA_KEY }}' > chave_conta_servico.json
+
+      - name: Executar script Python
+        run: python atualizar_previsao.py
+
+      - name: Apagar chave temporária
+        if: always()
+        run: rm -f chave_conta_servico.json
+
+      - name: Salvar novo previsao_jf.json no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add previsao_jf.json
+          git diff --staged --quiet || git commit -m "Atualiza previsao JF"
+          git push
