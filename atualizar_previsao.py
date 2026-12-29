@@ -3,7 +3,6 @@ from google.cloud import bigquery
 
 client = bigquery.Client.from_service_account_json("chave_conta_servico.json")
 
-# Tabela mais leve (0.1°) para caber no limite gratuito do Sandbox
 TABELA_WEATHERNEXT = "previsao-jf.weathernext_3.weathernext_3_0_0_0p1deg"
 
 QUERY = f"""
@@ -16,10 +15,10 @@ SELECT
   CAST(t.init_time AS STRING) AS init_time,
   CAST(f.time AS STRING) AS forecast_time,
   f.hours AS lead_hours,
-  ROUND(AVG(f.station_head_temperature_2m_mean) - 273.15, 1) AS temp_c,
-  ROUND(AVG(f.station_head_temperature_2m_p10) - 273.15, 1) AS temp_p10_c,
-  ROUND(AVG(f.station_head_temperature_2m_p90) - 273.15, 1) AS temp_p90_c,
-  ROUND(AVG(f.station_head_dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c
+  ROUND(AVG(f.temperature_2m_mean) - 273.15, 1) AS temp_c,
+  ROUND(AVG(f.temperature_2m_p10) - 273.15, 1) AS temp_p10_c,
+  ROUND(AVG(f.temperature_2m_p90) - 273.15, 1) AS temp_p90_c,
+  ROUND(AVG(f.dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c
 FROM
   `{TABELA_WEATHERNEXT}` AS t,
   t.forecast AS f,
