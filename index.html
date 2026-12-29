@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Previsão do Tempo — Juiz de Fora (MG)</title>
-  <meta name="description" content="Previsão meteorológica de Juiz de Fora (MG) com dados horários do Google WeatherNext 3." />
+  <meta name="description" content="Previsão meteorológica de Juiz de Fora (MG) com dados horários do Google WeatherNext 3 e comparação com modelos globais." />
   <meta property="og:title" content="Previsão do Tempo — Juiz de Fora (MG)" />
-  <meta property="og:description" content="Temperatura, chuva, umidade, vento e resumo diário atualizados automaticamente." />
+  <meta property="og:description" content="Temperatura, chuva, umidade, vento, resumo diário e benchmark entre modelos." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b1120" />
   <link rel="manifest" href="manifest.json" />
@@ -40,6 +40,7 @@
       <button class="tab-btn active" onclick="abrirAba('painel', this)">Painel Completo</button>
       <button class="tab-btn" onclick="abrirAba('resumo-texto', this)">Resumo em Texto (Dia a Dia)</button>
       <button class="tab-btn" onclick="abrirAba('historico', this)">Histórico de Rodadas</button>
+      <button class="tab-btn" onclick="abrirAba('benchmark', this)">Benchmark & Verificação</button>
     </nav>
 
     <!-- ABA 1: Painel Completo -->
@@ -128,7 +129,61 @@
       </div>
     </div>
 
-    <footer>Fonte: Google WeatherNext 3 (BigQuery `weathernext_3_0_0_0p1deg`) • Atualização automática via GitHub Actions</footer>
+    <!-- ABA 4: Benchmark & Verificação Científica -->
+    <div id="aba-benchmark" class="tab-panel">
+      <div class="grid-cards">
+        <div class="card">
+          <div class="card-label">Erro Médio (MAE Temp.)</div>
+          <div class="card-value" id="ver-mae">-- °C</div>
+          <div class="card-sub" id="ver-amostras">Aguardando rodadas passadas...</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Viés (Bias Temp.)</div>
+          <div class="card-value" id="ver-bias">-- °C</div>
+          <div class="card-sub">+ = quente demais • - = frio demais</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Calibração p10–p90</div>
+          <div class="card-value" id="ver-calib">-- %</div>
+          <div class="card-sub">Meta teórica: ~80% dos casos reais</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Chuva: Acertos / Erros</div>
+          <div class="card-value" id="ver-chuva-hits" style="font-size:1.35rem;">-- / -- / --</div>
+          <div class="card-sub">Acertos / Alarmes Falsos / Furos</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="section-title">Duelo de Modelos: Temperatura (°C) <span>Clique na legenda para ocultar/mostrar modelos</span></div>
+        <div class="chart-wrap"><canvas id="graficoDuelo"></canvas></div>
+      </div>
+
+      <div class="charts-grid two-col">
+        <div class="card">
+          <div class="section-title">Degradação do Erro por Prazo <span>MAE (°C): 24h vs. 48h vs. 72h+</span></div>
+          <div class="chart-wrap"><canvas id="graficoDegradacao"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Estabilidade das Rodadas (Flip-Flop) <span>Como a máxima prevista mudou entre rodadas</span></div>
+          <div class="chart-wrap"><canvas id="graficoFlipFlop"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Detector de Extremos (Próximos 7 Dias) <span>Chuva forte (&gt; 15 mm/dia), rajadas (&gt; 35 km/h) ou calor/frio acentuado</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dia</th><th>Evento</th><th>Valor Previsto</th><th>Risco</th></tr></thead>
+            <tbody id="tabela-extremos">
+              <tr><td colspan="4" class="muted-cell">Carregando análise de extremos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer>Fonte: Google WeatherNext 3 (BigQuery `weathernext_3_0_0_0p1deg`) • Benchmark: Open-Meteo • Atualização automática via GitHub Actions</footer>
   </div>
 
   <script src="app.js"></script>
