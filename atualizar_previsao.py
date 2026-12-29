@@ -12,14 +12,18 @@ WITH ultima_rodada AS (
   WHERE init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 12 HOUR)
 )
 SELECT
-  CAST(t.init_time AS STRING) AS init_time,
-  CAST(f.time AS STRING) AS forecast_time,
+  FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', t.init_time) AS init_time,
+  FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', f.time) AS forecast_time,
   f.hours AS lead_hours,
   ROUND(AVG(f.temperature_2m_mean) - 273.15, 1) AS temp_c,
   ROUND(AVG(f.temperature_2m_p10) - 273.15, 1) AS temp_p10_c,
+  ROUND(AVG(f.temperature_2m_p50) - 273.15, 1) AS temp_p50_c,
   ROUND(AVG(f.temperature_2m_p90) - 273.15, 1) AS temp_p90_c,
   ROUND(AVG(f.dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c,
-  ROUND(AVG(f.wind_speed_10m_mean) * 3.6, 1) AS vento_kmh
+  ROUND(AVG(f.wind_speed_10m_mean) * 3.6, 1) AS vento_kmh,
+  ROUND(AVG(f.wind_speed_10m_p90) * 3.6, 1) AS vento_p90_kmh,
+  ROUND(AVG(f.total_precipitation_1hr_mean) * 1000, 2) AS chuva_mm,
+  ROUND(AVG(f.total_precipitation_1hr_p90) * 1000, 2) AS chuva_p90_mm
 FROM
   `{TABELA_WEATHERNEXT}` AS t,
   t.forecast AS f,
