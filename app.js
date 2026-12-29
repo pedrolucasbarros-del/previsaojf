@@ -1,6 +1,8 @@
 let DADOS_GLOBAIS = [];
 let LIMITE_HORAS = 168;
 let CHARTS = {};
+let BENCHMARK_GLOBAL = null;
+let VAR_DUELO = "temp";
 
 function abrirAba(id, btn) {
   document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
@@ -20,9 +22,96 @@ function alternarTema() {
 
 function definirPeriodo(horas, btn) {
   LIMITE_HORAS = horas;
-  document.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
+  btn.parentElement.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   renderizarGraficos();
+}
+
+function mudarVariavelDuelo(variavel, btn) {
+  VAR_DUELO = variavel;
+  btn.parentElement.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderizarDuelo();
+}
+
+function renderizarDuelo() {
+  if (!BENCHMARK_GLOBAL || !DADOS_GLOBAIS.length) return;
+  if (CHARTS.duelo) CHARTS.duelo.destroy();
+
+  const isLight = document.body.classList.contains("light");
+  const corTexto = isLight ? "#475569" : "#9ca3af";
+  const corGrid = isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)";
+
+  const config = {
+    temp:  { prefixo: "temperature_2m", wn: "temp_c",    titulo: "Duelo de Modelos: Temperatura (°C)", unidade: "°C",    tipo: "line" },
+    chuva: { prefixo: "precipitation",  wn: "chuva_mm",  titulo: "Duelo de Modelos: Chuva (mm/h)",     unidade: " mm/h", tipo: "bar"  },
+    vento: { prefixo: "wind_speed_10m", wn: "vento_kmh", titulo: "Duelo de Modelos: Vento (km/h)",     unidade: " km/h", tipo: "line" }
+  }[VAR_DUELO];
+
+  document.getElementById("titulo-duelo").textContent = config.titulo;
+
+  const bm = BENCHMARK_GLOBAL;
+  const modelos = [
+    { id: "ecmwf",  col: `${config.prefixo}_ecmwf_ifs025`,         label: "ECMWF IFS",           cor: "#38bdf8", dash: [5, 4] },
+    { id: "aifs",   col: `${config.prefixo}_ecmwf_aifs025_single`, label: "ECMWF AIFS (IA)",     cor: "#22d3ee", dash: [2, 2] },
+    { id: "gfs",    col: `${config.prefixo}_gfs_seamless`,         label: "GFS (NOAA)",          cor: "#a78bfa", dash: [4, 3] },
+    { id: "icon",   col: `${config.prefixo}_icon_seamless`,        label: "ICON (DWD Alemanha)", cor: "#34d399", dash: [] },
+    { id: "gem",    col: `${config.prefixo}_gem_seamless`,         label: "GEM (Canadá)",        cor: "#f472b6", dash: [] },
+    { id: "arpege", col: `${config.prefixo}_arpege_world`,         label: "ARPEGE (França)",     cor: "#facc15", dash: [6, 3] },
+    { id: "jma",    col: `${config.prefixo}_jma_seamless`,         label: "JMA (Japão)",         cor: "#94a3b8", dash: [3, 3] }
+  ];
+
+  const mapas = {};
+  modelos.forEach(m => { mapas[m.id] = {}; });
+  (bm.time || []).forEach((t, i) => {
+    const key = t.slice(0, 13);
+    modelos.forEach(m => {
+      if (bm[m.col]) mapas[m.id][key] = bm[m.col][i];
+    });
+  });
+
+  const rec = DADOS_GLOBAIS.slice(0, 72);
+  const labels = rec.map(d => formatarHoraBRT(d.forecast_time));
+  const datasets = [
+    {
+      label: "WeatherNext 3 (Google IA)",
+      data: rec.map(d => d[config.wn] ?? null),
+      borderColor: "#fb923c",
+      backgroundColor: "rgba(251,146,60,0.7)",
+      borderWidth: 3,
+      pointRadius: 0,
+      tension: 0.35
+    },
+    ...modelos.map(m => ({
+      label: m.label,
+      data: rec.map(d => mapas[m.id][d.forecast_time.slice(0, 13)] ?? null),
+      borderColor: m.cor,
+      backgroundColor: m.cor,
+      borderWidth: 1.8,
+      borderDash: config.tipo === "line" ? m.dash : [],
+      pointRadius: 0,
+      tension: 0.35
+    }))
+  ];
+
+  CHARTS.duelo = new Chart(document.getElementById("graficoDuelo"), {
+    type: config.tipo,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { labels: { color: corTexto, boxWidth: 12 } } },
+      scales: {
+        x: { ticks: { color: corTexto, maxTicksLimit: 8 }, grid: { color: corGrid } },
+        y: {
+          beginAtZero: VAR_DUELO !== "temp",
+          ticks: { color: corTexto, callback: v => v + config.unidade },
+          grid: { color: corGrid }
+        }
+      }
+    }
+  });
 }
 
 function parseDataSegura(str) {
@@ -255,7 +344,7 @@ async function carregarBenchmark() {
   const corTexto = isLight ? "#475569" : "#9ca3af";
   const corGrid = isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)";
 
-  ["degradacao", "duelo", "flipflop"].forEach(k => { if (CHARTS[k]) CHARTS[k].destroy(); });
+  ["degradacao", "flipflop"].forEach(k => { if (CHARTS[k]) CHARTS[k].destroy(); });
 
   // 1. Métricas de Verificação
   try {
@@ -282,53 +371,12 @@ async function carregarBenchmark() {
     }
   } catch (_) {}
 
-  // 2. Duelo de Modelos (WeatherNext 3 vs 7 modelos globais)
+  // 2. Duelo de Modelos (Temperatura, Chuva e Vento)
   try {
     const bRes = await fetch("benchmark.json?v=" + Date.now());
     if (bRes.ok && DADOS_GLOBAIS.length) {
-      const bm = await bRes.json();
-      const seriesMap = { ecmwf: {}, aifs: {}, gfs: {}, icon: {}, gem: {}, arpege: {}, jma: {} };
-
-      (bm.time || []).forEach((t, i) => {
-        const key = t.slice(0, 13);
-        if (bm.temperature_2m_ecmwf_ifs025) seriesMap.ecmwf[key] = bm.temperature_2m_ecmwf_ifs025[i];
-        if (bm.temperature_2m_ecmwf_aifs025_single) seriesMap.aifs[key] = bm.temperature_2m_ecmwf_aifs025_single[i];
-        if (bm.temperature_2m_gfs_seamless) seriesMap.gfs[key] = bm.temperature_2m_gfs_seamless[i];
-        if (bm.temperature_2m_icon_seamless) seriesMap.icon[key] = bm.temperature_2m_icon_seamless[i];
-        if (bm.temperature_2m_gem_seamless) seriesMap.gem[key] = bm.temperature_2m_gem_seamless[i];
-        if (bm.temperature_2m_arpege_world) seriesMap.arpege[key] = bm.temperature_2m_arpege_world[i];
-        if (bm.temperature_2m_jma_seamless) seriesMap.jma[key] = bm.temperature_2m_jma_seamless[i];
-      });
-
-      const rec = DADOS_GLOBAIS.slice(0, 72);
-      const labels = rec.map(d => formatarHoraBRT(d.forecast_time));
-      const extrair = mapa => rec.map(d => mapa[d.forecast_time.slice(0, 13)] ?? null);
-
-      CHARTS.duelo = new Chart(document.getElementById("graficoDuelo"), {
-        type: "line",
-        data: {
-          labels,
-          datasets: [
-            { label: "WeatherNext 3 (Google IA)", data: rec.map(d => d.temp_c), borderColor: "#fb923c", borderWidth: 3, pointRadius: 0, tension: 0.35 },
-            { label: "ECMWF IFS", data: extrair(seriesMap.ecmwf), borderColor: "#38bdf8", borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.35 },
-            { label: "ECMWF AIFS (IA)", data: extrair(seriesMap.aifs), borderColor: "#22d3ee", borderWidth: 2, borderDash: [2, 2], pointRadius: 0, tension: 0.35 },
-            { label: "GFS (NOAA)", data: extrair(seriesMap.gfs), borderColor: "#a78bfa", borderWidth: 2, borderDash: [4, 3], pointRadius: 0, tension: 0.35 },
-            { label: "ICON (DWD Alemanha)", data: extrair(seriesMap.icon), borderColor: "#34d399", borderWidth: 1.8, pointRadius: 0, tension: 0.35 },
-            { label: "GEM (Canadá)", data: extrair(seriesMap.gem), borderColor: "#f472b6", borderWidth: 1.8, pointRadius: 0, tension: 0.35 },
-            { label: "ARPEGE (França)", data: extrair(seriesMap.arpege), borderColor: "#facc15", borderWidth: 1.6, borderDash: [6, 3], pointRadius: 0, tension: 0.35 },
-            { label: "JMA (Japão)", data: extrair(seriesMap.jma), borderColor: "#94a3b8", borderWidth: 1.6, borderDash: [3, 3], pointRadius: 0, tension: 0.35 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: corTexto, boxWidth: 12 } } },
-          scales: {
-            x: { ticks: { color: corTexto, maxTicksLimit: 8 }, grid: { color: corGrid } },
-            y: { ticks: { color: corTexto, callback: v => v + "°C" }, grid: { color: corGrid } }
-          }
-        }
-      });
+      BENCHMARK_GLOBAL = await bRes.json();
+      renderizarDuelo();
     }
   } catch (_) {}
 
