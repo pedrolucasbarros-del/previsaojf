@@ -155,7 +155,14 @@
       </div>
 
       <div class="card" style="margin-bottom: 18px;">
-        <div class="section-title">Duelo de Modelos: Temperatura (°C) <span>Clique na legenda para ocultar/mostrar modelos</span></div>
+        <div class="section-title">
+          <span id="titulo-duelo">Duelo de Modelos: Temperatura (°C)</span>
+          <div class="range-controls">
+            <button class="range-btn active" onclick="mudarVariavelDuelo('temp', this)">Temperatura</button>
+            <button class="range-btn" onclick="mudarVariavelDuelo('chuva', this)">Chuva</button>
+            <button class="range-btn" onclick="mudarVariavelDuelo('vento', this)">Vento</button>
+          </div>
+        </div>
         <div class="chart-wrap"><canvas id="graficoDuelo"></canvas></div>
       </div>
 
