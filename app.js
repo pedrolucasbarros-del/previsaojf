@@ -15,6 +15,7 @@ function alternarTema() {
   localStorage.setItem("tema_jf", isLight ? "light" : "dark");
   document.getElementById("btn-tema").textContent = isLight ? "Modo Escuro" : "Modo Claro";
   renderizarGraficos();
+  carregarBenchmark();
 }
 
 function definirPeriodo(horas, btn) {
@@ -96,7 +97,6 @@ function calcularSensacao(tempC, umid, ventoKmh) {
   return (tempC + 0.33 * e - 0.70 * ws - 4.00).toFixed(1);
 }
 
-// Cálculo astronômico simples de nascer/pôr do sol para Juiz de Fora (-21.76, -43.35)
 function calcularSolJF(data = new Date()) {
   const lat = -21.76, lon = -43.35, tz = -3;
   const start = new Date(data.getFullYear(), 0, 0);
@@ -182,7 +182,7 @@ function renderizarGraficos() {
   const corTexto = isLight ? "#475569" : "#9ca3af";
   const corGrid = isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)";
 
-  Object.values(CHARTS).forEach(c => c.destroy());
+  ["temp", "chuva", "umid", "vento"].forEach(k => { if (CHARTS[k]) CHARTS[k].destroy(); });
 
   CHARTS.temp = new Chart(document.getElementById("graficoTemp"), {
     type: "line",
@@ -248,6 +248,133 @@ function renderizarGraficos() {
       scales: { x: { ticks: { color: corTexto, maxTicksLimit: 6 }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: corTexto, callback: v => v + " km/h" }, grid: { color: corGrid } } }
     }
   });
+}
+
+async function carregarBenchmark() {
+  const isLight = document.body.classList.contains("light");
+  const corTexto = isLight ? "#475569" : "#9ca3af";
+  const corGrid = isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)";
+
+  ["degradacao", "duelo", "flipflop"].forEach(k => { if (CHARTS[k]) CHARTS[k].destroy(); });
+
+  // 1. Métricas de Verificação
+  try {
+    const vRes = await fetch("verificacao.json?v=" + Date.now());
+    if (vRes.ok) {
+      const v = await vRes.json();
+      document.getElementById("ver-mae").textContent = v.mae_temp != null ? `${v.mae_temp} °C` : "--";
+      document.getElementById("ver-amostras").textContent = v.amostras ? `${v.amostras} horas comparadas` : "Acúmulo iniciado (aguarde 24h)";
+      document.getElementById("ver-bias").textContent = v.bias_temp != null ? `${v.bias_temp > 0 ? "+" : ""}${v.bias_temp} °C` : "--";
+      document.getElementById("ver-calib").textContent = v.calibracao_p10_p90_pct != null ? `${v.calibracao_p10_p90_pct}%` : "--";
+      if (v.chuva) {
+        document.getElementById("ver-chuva-hits").textContent = `${v.chuva.hits} / ${v.chuva.false_alarms} / ${v.chuva.misses}`;
+      }
+      if (v.degradacao_mae) {
+        CHARTS.degradacao = new Chart(document.getElementById("graficoDegradacao"), {
+          type: "bar",
+          data: {
+            labels: ["Até 24h", "24h – 48h", "72h+"],
+            datasets: [{ label: "Erro Médio (°C)", data: [v.degradacao_mae["24h"] ?? 0, v.degradacao_mae["48h"] ?? 0, v.degradacao_mae["72h+"] ?? 0], backgroundColor: ["#34d399", "#fbbf24", "#f87171"], borderRadius: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: corTexto } }, y: { beginAtZero: true, ticks: { color: corTexto, callback: x => x + "°C" }, grid: { color: corGrid } } } }
+        });
+      }
+    }
+  } catch (_) {}
+
+  // 2. Duelo de Modelos (WeatherNext 3 vs 7 modelos globais)
+  try {
+    const bRes = await fetch("benchmark.json?v=" + Date.now());
+    if (bRes.ok && DADOS_GLOBAIS.length) {
+      const bm = await bRes.json();
+      const seriesMap = { ecmwf: {}, aifs: {}, gfs: {}, icon: {}, gem: {}, arpege: {}, jma: {} };
+
+      (bm.time || []).forEach((t, i) => {
+        const key = t.slice(0, 13);
+        if (bm.temperature_2m_ecmwf_ifs025) seriesMap.ecmwf[key] = bm.temperature_2m_ecmwf_ifs025[i];
+        if (bm.temperature_2m_ecmwf_aifs025_single) seriesMap.aifs[key] = bm.temperature_2m_ecmwf_aifs025_single[i];
+        if (bm.temperature_2m_gfs_seamless) seriesMap.gfs[key] = bm.temperature_2m_gfs_seamless[i];
+        if (bm.temperature_2m_icon_seamless) seriesMap.icon[key] = bm.temperature_2m_icon_seamless[i];
+        if (bm.temperature_2m_gem_seamless) seriesMap.gem[key] = bm.temperature_2m_gem_seamless[i];
+        if (bm.temperature_2m_arpege_world) seriesMap.arpege[key] = bm.temperature_2m_arpege_world[i];
+        if (bm.temperature_2m_jma_seamless) seriesMap.jma[key] = bm.temperature_2m_jma_seamless[i];
+      });
+
+      const rec = DADOS_GLOBAIS.slice(0, 72);
+      const labels = rec.map(d => formatarHoraBRT(d.forecast_time));
+      const extrair = mapa => rec.map(d => mapa[d.forecast_time.slice(0, 13)] ?? null);
+
+      CHARTS.duelo = new Chart(document.getElementById("graficoDuelo"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "WeatherNext 3 (Google IA)", data: rec.map(d => d.temp_c), borderColor: "#fb923c", borderWidth: 3, pointRadius: 0, tension: 0.35 },
+            { label: "ECMWF IFS", data: extrair(seriesMap.ecmwf), borderColor: "#38bdf8", borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.35 },
+            { label: "ECMWF AIFS (IA)", data: extrair(seriesMap.aifs), borderColor: "#22d3ee", borderWidth: 2, borderDash: [2, 2], pointRadius: 0, tension: 0.35 },
+            { label: "GFS (NOAA)", data: extrair(seriesMap.gfs), borderColor: "#a78bfa", borderWidth: 2, borderDash: [4, 3], pointRadius: 0, tension: 0.35 },
+            { label: "ICON (DWD Alemanha)", data: extrair(seriesMap.icon), borderColor: "#34d399", borderWidth: 1.8, pointRadius: 0, tension: 0.35 },
+            { label: "GEM (Canadá)", data: extrair(seriesMap.gem), borderColor: "#f472b6", borderWidth: 1.8, pointRadius: 0, tension: 0.35 },
+            { label: "ARPEGE (França)", data: extrair(seriesMap.arpege), borderColor: "#facc15", borderWidth: 1.6, borderDash: [6, 3], pointRadius: 0, tension: 0.35 },
+            { label: "JMA (Japão)", data: extrair(seriesMap.jma), borderColor: "#94a3b8", borderWidth: 1.6, borderDash: [3, 3], pointRadius: 0, tension: 0.35 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { labels: { color: corTexto, boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: corTexto, maxTicksLimit: 8 }, grid: { color: corGrid } },
+            y: { ticks: { color: corTexto, callback: v => v + "°C" }, grid: { color: corGrid } }
+          }
+        }
+      });
+    }
+  } catch (_) {}
+
+  // 3. Flip-Flop
+  try {
+    const hRes = await fetch("historico.json?v=" + Date.now());
+    if (hRes.ok) {
+      const hist = await hRes.json();
+      const rev = [...hist].reverse();
+      CHARTS.flipflop = new Chart(document.getElementById("graficoFlipFlop"), {
+        type: "line",
+        data: {
+          labels: rev.map(h => formatarHoraBRT(h.init_time)),
+          datasets: [
+            { label: "Máx 24h (°C)", data: rev.map(h => h.max_24h), borderColor: "#fb923c", tension: 0.3 },
+            { label: "Chuva 24h (mm)", data: rev.map(h => h.chuva_24h), borderColor: "#60a5fa", tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: corTexto } } }, scales: { x: { ticks: { color: corTexto, maxTicksLimit: 6 } }, y: { ticks: { color: corTexto }, grid: { color: corGrid } } } }
+      });
+    }
+  } catch (_) {}
+
+  // 4. Tabela de Extremos
+  if (DADOS_GLOBAIS.length) {
+    const grupos = {};
+    DADOS_GLOBAIS.forEach(d => {
+      const k = chaveDiaBRT(d.forecast_time);
+      if (!grupos[k]) grupos[k] = [];
+      grupos[k].push(d);
+    });
+    const extremos = [];
+    Object.entries(grupos).forEach(([dia, lista]) => {
+      const ch = lista.reduce((s, x) => s + (x.chuva_mm ?? 0), 0);
+      const maxT = Math.max(...lista.map(x => x.temp_c));
+      const minT = Math.min(...lista.map(x => x.temp_c));
+      const raj = Math.max(...lista.map(x => x.vento_p90_kmh ?? x.vento_kmh ?? 0));
+      if (ch >= 15) extremos.push([dia, "Chuva forte acumulada", `${ch.toFixed(1)} mm`, ch >= 35 ? "Alto" : "Moderado"]);
+      if (maxT >= 32) extremos.push([dia, "Calor acentuado", `${maxT.toFixed(1)} °C`, maxT >= 35 ? "Alto" : "Moderado"]);
+      if (minT <= 12) extremos.push([dia, "Frio acentuado", `${minT.toFixed(1)} °C`, minT <= 8 ? "Alto" : "Moderado"]);
+      if (raj >= 35) extremos.push([dia, "Rajadas fortes", `${raj.toFixed(1)} km/h`, raj >= 50 ? "Alto" : "Moderado"]);
+    });
+    document.getElementById("tabela-extremos").innerHTML = extremos.length
+      ? extremos.map(e => `<tr><td>${e[0]}</td><td>${e[1]}</td><td><strong>${e[2]}</strong></td><td class="rain-pill">${e[3]}</td></tr>`).join("")
+      : `<tr><td colspan="4" class="muted-cell">Nenhum evento extremo previsto para os próximos dias.</td></tr>`;
+  }
 }
 
 async function carregarDados() {
@@ -347,7 +474,7 @@ async function carregarDados() {
 
     renderizarGraficos();
 
-    // Carrega histórico opcional (se já existir no repo)
+    // Histórico
     try {
       const hRes = await fetch("historico.json?v=" + Date.now());
       if (hRes.ok) {
@@ -357,6 +484,8 @@ async function carregarDados() {
         ).join("");
       }
     } catch (_) {}
+
+    carregarBenchmark();
   } catch (err) {
     document.getElementById("subtitulo").textContent = "Erro ao carregar previsao_jf.json.";
     console.error(err);
