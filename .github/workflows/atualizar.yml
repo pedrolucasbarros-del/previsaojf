@@ -2,7 +2,7 @@ name: Atualizar Previsao Juiz de Fora
 
 on:
   schedule:
-    - cron: "0 9,21 * * *" # Roda às 06:00 e 18:00 (horário de Brasília)
+    - cron: "17 * * * *" # Roda todo minuto 17 de cada hora (evita fila do minuto :00)
   workflow_dispatch: # Permite rodar manualmente com 1 clique
 
 permissions:
