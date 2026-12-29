@@ -1,13 +1,16 @@
 import json
 from google.cloud import bigquery
 
-# Usa a chave JSON criada temporariamente pelo GitHub Actions
 client = bigquery.Client.from_service_account_json("chave_conta_servico.json")
 
-# Dataset vinculado ao projeto previsao-jf via Analytics Hub
 TABELA_WEATHERNEXT = "previsao-jf.weathernext_3.weathernext_3_0_0_0p05deg"
 
 QUERY = f"""
+WITH ultima_rodada AS (
+  SELECT MAX(init_time) AS max_init
+  FROM `{TABELA_WEATHERNEXT}`
+  WHERE init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)
+)
 SELECT
   CAST(t.init_time AS STRING) AS init_time,
   CAST(f.time AS STRING) AS forecast_time,
@@ -18,12 +21,11 @@ SELECT
   ROUND(AVG(f.station_head_dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c
 FROM
   `{TABELA_WEATHERNEXT}` AS t,
-  t.forecast AS f
+  t.forecast AS f,
+  ultima_rodada AS u
 WHERE
-  t.init_time = (
-    SELECT MAX(init_time)
-    FROM `{TABELA_WEATHERNEXT}`
-  )
+  t.init_time = u.max_init
+  AND t.init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)
   AND ST_DISTANCE(
     t.geography,
     ST_GEOGPOINT(-43.35, -21.76)
