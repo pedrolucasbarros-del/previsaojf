@@ -1,0 +1,10 @@
+{
+  "name": "Previsão do Tempo — Juiz de Fora",
+  "short_name": "Tempo JF",
+  "description": "Previsão meteorológica de Juiz de Fora (MG) com dados do Google WeatherNext 3",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "pt-BR"
+}
