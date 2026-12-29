@@ -6,7 +6,8 @@
     "temp_c": 20.3,
     "temp_p10_c": 20.0,
     "temp_p90_c": 20.6,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 5.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -15,7 +16,8 @@
     "temp_c": 19.9,
     "temp_p10_c": 19.6,
     "temp_p90_c": 20.3,
-    "orvalho_c": 19.0
+    "orvalho_c": 19.0,
+    "vento_kmh": 5.4
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -24,7 +26,8 @@
     "temp_c": 19.5,
     "temp_p10_c": 19.1,
     "temp_p90_c": 20.0,
-    "orvalho_c": 18.9
+    "orvalho_c": 18.9,
+    "vento_kmh": 5.4
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -33,7 +36,8 @@
     "temp_c": 20.4,
     "temp_p10_c": 20.0,
     "temp_p90_c": 20.8,
-    "orvalho_c": 19.3
+    "orvalho_c": 19.3,
+    "vento_kmh": 6.0
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -42,7 +46,8 @@
     "temp_c": 22.1,
     "temp_p10_c": 21.8,
     "temp_p90_c": 22.5,
-    "orvalho_c": 19.7
+    "orvalho_c": 19.7,
+    "vento_kmh": 8.1
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -51,7 +56,8 @@
     "temp_c": 23.8,
     "temp_p10_c": 23.4,
     "temp_p90_c": 24.2,
-    "orvalho_c": 19.9
+    "orvalho_c": 19.9,
+    "vento_kmh": 10.2
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -60,7 +66,8 @@
     "temp_c": 25.5,
     "temp_p10_c": 25.0,
     "temp_p90_c": 26.0,
-    "orvalho_c": 19.9
+    "orvalho_c": 19.9,
+    "vento_kmh": 10.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -69,7 +76,8 @@
     "temp_c": 27.0,
     "temp_p10_c": 26.3,
     "temp_p90_c": 27.5,
-    "orvalho_c": 19.8
+    "orvalho_c": 19.8,
+    "vento_kmh": 11.0
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -78,7 +86,8 @@
     "temp_c": 28.2,
     "temp_p10_c": 27.4,
     "temp_p90_c": 28.7,
-    "orvalho_c": 19.7
+    "orvalho_c": 19.7,
+    "vento_kmh": 10.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -87,7 +96,8 @@
     "temp_c": 29.2,
     "temp_p10_c": 28.5,
     "temp_p90_c": 29.8,
-    "orvalho_c": 19.5
+    "orvalho_c": 19.5,
+    "vento_kmh": 10.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -96,7 +106,8 @@
     "temp_c": 30.0,
     "temp_p10_c": 29.2,
     "temp_p90_c": 30.6,
-    "orvalho_c": 19.3
+    "orvalho_c": 19.3,
+    "vento_kmh": 10.7
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -105,7 +116,8 @@
     "temp_c": 30.4,
     "temp_p10_c": 29.7,
     "temp_p90_c": 31.0,
-    "orvalho_c": 19.0
+    "orvalho_c": 19.0,
+    "vento_kmh": 10.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -114,7 +126,8 @@
     "temp_c": 30.4,
     "temp_p10_c": 29.7,
     "temp_p90_c": 31.1,
-    "orvalho_c": 18.6
+    "orvalho_c": 18.6,
+    "vento_kmh": 10.7
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -123,7 +136,8 @@
     "temp_c": 30.0,
     "temp_p10_c": 29.4,
     "temp_p90_c": 30.7,
-    "orvalho_c": 18.4
+    "orvalho_c": 18.4,
+    "vento_kmh": 10.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -132,7 +146,8 @@
     "temp_c": 29.3,
     "temp_p10_c": 28.7,
     "temp_p90_c": 29.9,
-    "orvalho_c": 18.6
+    "orvalho_c": 18.6,
+    "vento_kmh": 9.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -141,7 +156,8 @@
     "temp_c": 27.7,
     "temp_p10_c": 27.1,
     "temp_p90_c": 28.2,
-    "orvalho_c": 19.7
+    "orvalho_c": 19.7,
+    "vento_kmh": 8.6
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -150,7 +166,8 @@
     "temp_c": 25.4,
     "temp_p10_c": 24.8,
     "temp_p90_c": 25.9,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 8.0
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -159,7 +176,8 @@
     "temp_c": 24.5,
     "temp_p10_c": 23.8,
     "temp_p90_c": 25.2,
-    "orvalho_c": 18.9
+    "orvalho_c": 18.9,
+    "vento_kmh": 8.3
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -168,7 +186,8 @@
     "temp_c": 23.8,
     "temp_p10_c": 23.1,
     "temp_p90_c": 24.7,
-    "orvalho_c": 18.8
+    "orvalho_c": 18.8,
+    "vento_kmh": 8.0
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -177,7 +196,8 @@
     "temp_c": 23.3,
     "temp_p10_c": 22.5,
     "temp_p90_c": 24.1,
-    "orvalho_c": 18.8
+    "orvalho_c": 18.8,
+    "vento_kmh": 8.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -186,7 +206,8 @@
     "temp_c": 22.6,
     "temp_p10_c": 21.9,
     "temp_p90_c": 23.4,
-    "orvalho_c": 18.9
+    "orvalho_c": 18.9,
+    "vento_kmh": 8.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -195,7 +216,8 @@
     "temp_c": 21.8,
     "temp_p10_c": 21.2,
     "temp_p90_c": 22.5,
-    "orvalho_c": 19.1
+    "orvalho_c": 19.1,
+    "vento_kmh": 8.1
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -204,7 +226,8 @@
     "temp_c": 21.1,
     "temp_p10_c": 20.5,
     "temp_p90_c": 21.7,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 7.1
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -213,7 +236,8 @@
     "temp_c": 20.6,
     "temp_p10_c": 20.0,
     "temp_p90_c": 21.1,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 6.2
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -222,7 +246,8 @@
     "temp_c": 20.3,
     "temp_p10_c": 19.6,
     "temp_p90_c": 20.9,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 6.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -231,7 +256,8 @@
     "temp_c": 20.0,
     "temp_p10_c": 19.3,
     "temp_p90_c": 20.7,
-    "orvalho_c": 19.1
+    "orvalho_c": 19.1,
+    "vento_kmh": 7.0
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -240,7 +266,8 @@
     "temp_c": 19.8,
     "temp_p10_c": 19.2,
     "temp_p90_c": 20.4,
-    "orvalho_c": 19.0
+    "orvalho_c": 19.0,
+    "vento_kmh": 7.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -249,7 +276,8 @@
     "temp_c": 20.6,
     "temp_p10_c": 20.1,
     "temp_p90_c": 21.2,
-    "orvalho_c": 19.3
+    "orvalho_c": 19.3,
+    "vento_kmh": 8.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -258,7 +286,8 @@
     "temp_c": 22.5,
     "temp_p10_c": 21.9,
     "temp_p90_c": 23.1,
-    "orvalho_c": 19.7
+    "orvalho_c": 19.7,
+    "vento_kmh": 10.6
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -267,7 +296,8 @@
     "temp_c": 24.3,
     "temp_p10_c": 23.6,
     "temp_p90_c": 24.9,
-    "orvalho_c": 19.6
+    "orvalho_c": 19.6,
+    "vento_kmh": 13.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -276,7 +306,8 @@
     "temp_c": 25.9,
     "temp_p10_c": 25.4,
     "temp_p90_c": 26.5,
-    "orvalho_c": 19.6
+    "orvalho_c": 19.6,
+    "vento_kmh": 14.2
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -285,7 +316,8 @@
     "temp_c": 27.4,
     "temp_p10_c": 26.8,
     "temp_p90_c": 28.1,
-    "orvalho_c": 19.5
+    "orvalho_c": 19.5,
+    "vento_kmh": 14.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -294,7 +326,8 @@
     "temp_c": 28.5,
     "temp_p10_c": 27.9,
     "temp_p90_c": 29.2,
-    "orvalho_c": 19.2
+    "orvalho_c": 19.2,
+    "vento_kmh": 15.2
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -303,7 +336,8 @@
     "temp_c": 29.4,
     "temp_p10_c": 28.8,
     "temp_p90_c": 30.1,
-    "orvalho_c": 19.0
+    "orvalho_c": 19.0,
+    "vento_kmh": 15.4
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -312,7 +346,8 @@
     "temp_c": 30.0,
     "temp_p10_c": 29.4,
     "temp_p90_c": 30.7,
-    "orvalho_c": 18.8
+    "orvalho_c": 18.8,
+    "vento_kmh": 15.7
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -321,7 +356,8 @@
     "temp_c": 30.3,
     "temp_p10_c": 29.7,
     "temp_p90_c": 31.0,
-    "orvalho_c": 18.6
+    "orvalho_c": 18.6,
+    "vento_kmh": 15.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -330,7 +366,8 @@
     "temp_c": 30.2,
     "temp_p10_c": 29.6,
     "temp_p90_c": 31.0,
-    "orvalho_c": 18.3
+    "orvalho_c": 18.3,
+    "vento_kmh": 15.2
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -339,7 +376,8 @@
     "temp_c": 29.8,
     "temp_p10_c": 29.2,
     "temp_p90_c": 30.6,
-    "orvalho_c": 18.1
+    "orvalho_c": 18.1,
+    "vento_kmh": 13.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -348,7 +386,8 @@
     "temp_c": 29.2,
     "temp_p10_c": 28.5,
     "temp_p90_c": 29.9,
-    "orvalho_c": 18.2
+    "orvalho_c": 18.2,
+    "vento_kmh": 11.8
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -357,7 +396,8 @@
     "temp_c": 27.7,
     "temp_p10_c": 27.0,
     "temp_p90_c": 28.4,
-    "orvalho_c": 19.1
+    "orvalho_c": 19.1,
+    "vento_kmh": 9.5
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -366,7 +406,8 @@
     "temp_c": 25.6,
     "temp_p10_c": 24.9,
     "temp_p90_c": 26.3,
-    "orvalho_c": 18.7
+    "orvalho_c": 18.7,
+    "vento_kmh": 8.4
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -375,7 +416,8 @@
     "temp_c": 24.8,
     "temp_p10_c": 24.1,
     "temp_p90_c": 25.6,
-    "orvalho_c": 18.1
+    "orvalho_c": 18.1,
+    "vento_kmh": 8.7
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -384,7 +426,8 @@
     "temp_c": 24.2,
     "temp_p10_c": 23.3,
     "temp_p90_c": 25.1,
-    "orvalho_c": 17.6
+    "orvalho_c": 17.6,
+    "vento_kmh": 8.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -393,7 +436,8 @@
     "temp_c": 23.6,
     "temp_p10_c": 22.8,
     "temp_p90_c": 24.3,
-    "orvalho_c": 17.4
+    "orvalho_c": 17.4,
+    "vento_kmh": 8.7
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -402,7 +446,8 @@
     "temp_c": 22.9,
     "temp_p10_c": 22.1,
     "temp_p90_c": 23.7,
-    "orvalho_c": 17.2
+    "orvalho_c": 17.2,
+    "vento_kmh": 7.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -411,7 +456,8 @@
     "temp_c": 22.1,
     "temp_p10_c": 21.2,
     "temp_p90_c": 22.9,
-    "orvalho_c": 17.3
+    "orvalho_c": 17.3,
+    "vento_kmh": 7.4
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -420,7 +466,8 @@
     "temp_c": 21.4,
     "temp_p10_c": 20.5,
     "temp_p90_c": 22.3,
-    "orvalho_c": 17.5
+    "orvalho_c": 17.5,
+    "vento_kmh": 6.9
   },
   {
     "init_time": "2026-12-29 05:00:00+00",
@@ -429,6 +476,7 @@
     "temp_c": 20.9,
     "temp_p10_c": 20.0,
     "temp_p90_c": 21.8,
-    "orvalho_c": 17.8
+    "orvalho_c": 17.8,
+    "vento_kmh": 6.6
   }
 ]
