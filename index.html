@@ -115,6 +115,21 @@
       font-weight: 400;
     }
 
+    .legend-box {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .legend-box strong {
+      color: var(--accent);
+    }
+
     .days-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -201,7 +216,7 @@
       background: #161f33;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -213,6 +228,10 @@
     .rain-pill {
       color: #93c5fd;
       font-weight: 600;
+    }
+
+    .muted-cell {
+      color: #94a3b8;
     }
 
     footer {
@@ -238,7 +257,7 @@
       <div class="card">
         <div class="card-label">Temperatura (Próx. Hora)</div>
         <div class="card-value" id="card-temp">-- °C</div>
-        <div class="card-sub" id="card-temp-faixa">p10–p90: --</div>
+        <div class="card-sub" id="card-temp-faixa">Provável: --</div>
       </div>
       <div class="card">
         <div class="card-label">Máxima / Mínima (24h)</div>
@@ -248,7 +267,7 @@
       <div class="card">
         <div class="card-label">Chuva Acumulada (24h)</div>
         <div class="card-value" id="card-chuva" style="color: var(--rain);">-- mm</div>
-        <div class="card-sub" id="card-chuva-p90">Cenário alto (p90): -- mm</div>
+        <div class="card-sub" id="card-chuva-p90">Máx. provável: -- mm</div>
       </div>
       <div class="card">
         <div class="card-label">Umidade Estimada</div>
@@ -258,7 +277,7 @@
       <div class="card">
         <div class="card-label">Vento Médio (10m)</div>
         <div class="card-value" id="card-vento">-- km/h</div>
-        <div class="card-sub" id="card-vento-p90">Pico (p90): -- km/h</div>
+        <div class="card-sub" id="card-vento-p90">Rajada provável: -- km/h</div>
       </div>
     </div>
 
@@ -276,7 +295,7 @@
       <div class="card">
         <div class="section-title">
           Temperatura Prevista (°C)
-          <span>Média, mediana (p50) e faixa de incerteza (p10 – p90)</span>
+          <span>Linha laranja = média prevista • Faixa sombreada = variação provável (80% de chance)</span>
         </div>
         <div class="chart-wrap">
           <canvas id="graficoTemp"></canvas>
@@ -289,7 +308,7 @@
       <div class="card">
         <div class="section-title">
           Precipitação Prevista (mm/hora)
-          <span>Média prevista e cenário mais chuvoso (p90)</span>
+          <span>Azul = chuva média prevista • Roxo = máximo provável (cenário mais chuvoso)</span>
         </div>
         <div class="chart-wrap">
           <canvas id="graficoChuva"></canvas>
@@ -311,7 +330,7 @@
       <div class="card">
         <div class="section-title">
           Vento Previsto (km/h)
-          <span>Média e pico provável (p90) a 10 metros</span>
+          <span>Média e rajada mais forte provável a 10 metros</span>
         </div>
         <div class="chart-wrap">
           <canvas id="graficoVento"></canvas>
@@ -325,19 +344,22 @@
         Previsão Detalhada Hora a Hora
         <span>Horário local de Brasília (BRT)</span>
       </div>
+      <div class="legend-box">
+        <strong>Como ler as faixas prováveis:</strong> O modelo simula dezenas de cenários para cada hora. A <strong>Mín. – Máx. Provável</strong> mostra o intervalo onde há <strong>80% de chance</strong> da temperatura ficar. Já <strong>Chuva Máx. Provável</strong> e <strong>Rajada Provável</strong> indicam o limite superior esperado (cenário mais chuvoso ou de vento mais forte).
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Data / Hora (BRT)</th>
               <th>Temp.</th>
-              <th>Faixa (p10–p90)</th>
-              <th>Chuva (mm/h)</th>
-              <th>Chuva p90</th>
+              <th title="Intervalo com 80% de chance da temperatura real ficar entre esses valores">Mín – Máx Provável</th>
+              <th>Chuva Média</th>
+              <th title="Volume máximo provável no cenário mais chuvoso">Chuva Máx. Provável</th>
               <th>Umidade</th>
               <th>Orvalho</th>
               <th>Vento</th>
-              <th>Vento p90</th>
+              <th title="Vento mais forte provável no cenário de maior intensidade">Rajada Provável</th>
             </tr>
           </thead>
           <tbody id="tabela-corpo"></tbody>
@@ -417,15 +439,15 @@
         const sensacao = calcularSensacao(p.temp_c, umidAtual, p.vento_kmh);
 
         document.getElementById("card-temp").textContent = `${p.temp_c} °C`;
-        document.getElementById("card-temp-faixa").textContent = `p10–p90: ${p.temp_p10_c}° a ${p.temp_p90_c}°`;
+        document.getElementById("card-temp-faixa").textContent = `Provável: ${p.temp_p10_c}° a ${p.temp_p90_c}°`;
         document.getElementById("card-max-min").textContent = `${Math.max(...temps24).toFixed(1)}° / ${Math.min(...temps24).toFixed(1)}°`;
         document.getElementById("card-sensacao").textContent = `Sensação aprox.: ${sensacao} °C`;
         document.getElementById("card-chuva").textContent = p.chuva_mm != null ? `${chuva24.toFixed(1)} mm` : "--";
-        document.getElementById("card-chuva-p90").textContent = p.chuva_p90_mm != null ? `Cenário alto (p90): ${chuva24P90.toFixed(1)} mm` : "Rode o Actions para atualizar";
+        document.getElementById("card-chuva-p90").textContent = p.chuva_p90_mm != null ? `Máx. provável: ${chuva24P90.toFixed(1)} mm` : "--";
         document.getElementById("card-umidade").textContent = umidAtual !== null ? `${umidAtual}%` : "--";
         document.getElementById("card-orvalho").textContent = `Orvalho: ${p.orvalho_c} °C`;
         document.getElementById("card-vento").textContent = p.vento_kmh != null ? `${p.vento_kmh} km/h` : "--";
-        document.getElementById("card-vento-p90").textContent = p.vento_p90_kmh != null ? `Pico (p90): ${p.vento_p90_kmh} km/h` : "--";
+        document.getElementById("card-vento-p90").textContent = p.vento_p90_kmh != null ? `Rajada provável: ${p.vento_p90_kmh} km/h` : "--";
 
         // Resumo por dia
         const grupos = {};
@@ -460,7 +482,7 @@
             labels,
             datasets: [
               {
-                label: "Máx Provável (p90)",
+                label: "Máxima provável (°C)",
                 data: dados.map(d => d.temp_p90_c),
                 borderColor: "rgba(251, 146, 60, 0.35)",
                 borderWidth: 1,
@@ -469,7 +491,7 @@
                 tension: 0.35
               },
               {
-                label: "Temperatura Média (°C)",
+                label: "Temperatura média (°C)",
                 data: dados.map(d => d.temp_c),
                 borderColor: "#fb923c",
                 backgroundColor: "rgba(251, 146, 60, 0.14)",
@@ -479,7 +501,7 @@
                 tension: 0.35
               },
               {
-                label: "Mín Provável (p10)",
+                label: "Mínima provável (°C)",
                 data: dados.map(d => d.temp_p10_c),
                 borderColor: "rgba(56, 189, 248, 0.45)",
                 borderWidth: 1,
@@ -510,13 +532,13 @@
             labels,
             datasets: [
               {
-                label: "Chuva Média (mm/h)",
+                label: "Chuva média (mm/h)",
                 data: dados.map(d => d.chuva_mm ?? 0),
                 backgroundColor: "rgba(96, 165, 250, 0.85)",
                 borderRadius: 4
               },
               {
-                label: "Cenário Alto p90 (mm/h)",
+                label: "Chuva máx. provável (mm/h)",
                 data: dados.map(d => d.chuva_p90_mm ?? 0),
                 backgroundColor: "rgba(129, 140, 248, 0.35)",
                 borderRadius: 4
@@ -569,7 +591,7 @@
             labels,
             datasets: [
               {
-                label: "Vento Médio (km/h)",
+                label: "Vento médio (km/h)",
                 data: dados.map(d => d.vento_kmh ?? null),
                 borderColor: "#38bdf8",
                 backgroundColor: "rgba(56, 189, 248, 0.15)",
@@ -579,7 +601,7 @@
                 tension: 0.35
               },
               {
-                label: "Pico p90 (km/h)",
+                label: "Rajada provável (km/h)",
                 data: dados.map(d => d.vento_p90_kmh ?? null),
                 borderColor: "rgba(244, 114, 182, 0.7)",
                 borderWidth: 1.5,
@@ -609,13 +631,13 @@
             <tr>
               <td>${formatarHoraBRT(d.forecast_time)}</td>
               <td><strong>${d.temp_c} °C</strong></td>
-              <td>${d.temp_p10_c}° a ${d.temp_p90_c}°</td>
-              <td class="rain-pill">${d.chuva_mm != null ? d.chuva_mm + " mm" : "--"}</td>
-              <td>${d.chuva_p90_mm != null ? d.chuva_p90_mm + " mm" : "--"}</td>
+              <td class="muted-cell">${d.temp_p10_c}° a ${d.temp_p90_c}°</td>
+              <td class="rain-pill">${d.chuva_mm != null ? d.chuva_mm + " mm/h" : "--"}</td>
+              <td class="muted-cell">${d.chuva_p90_mm != null ? d.chuva_p90_mm + " mm/h" : "--"}</td>
               <td>${u !== null ? u + "%" : "--"}</td>
               <td>${d.orvalho_c} °C</td>
               <td>${d.vento_kmh != null ? d.vento_kmh + " km/h" : "--"}</td>
-              <td>${d.vento_p90_kmh != null ? d.vento_p90_kmh + " km/h" : "--"}</td>
+              <td class="muted-cell">${d.vento_p90_kmh != null ? d.vento_p90_kmh + " km/h" : "--"}</td>
             </tr>
           `;
         }).join("");
