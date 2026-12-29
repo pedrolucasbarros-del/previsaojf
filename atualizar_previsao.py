@@ -3,13 +3,14 @@ from google.cloud import bigquery
 
 client = bigquery.Client.from_service_account_json("chave_conta_servico.json")
 
-TABELA_WEATHERNEXT = "previsao-jf.weathernext_3.weathernext_3_0_0_0p05deg"
+# Tabela mais leve (0.1°) para caber no limite gratuito do Sandbox
+TABELA_WEATHERNEXT = "previsao-jf.weathernext_3.weathernext_3_0_0_0p1deg"
 
 QUERY = f"""
 WITH ultima_rodada AS (
   SELECT MAX(init_time) AS max_init
   FROM `{TABELA_WEATHERNEXT}`
-  WHERE init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)
+  WHERE init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 12 HOUR)
 )
 SELECT
   CAST(t.init_time AS STRING) AS init_time,
@@ -25,11 +26,11 @@ FROM
   ultima_rodada AS u
 WHERE
   t.init_time = u.max_init
-  AND t.init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)
+  AND t.init_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 12 HOUR)
   AND ST_DISTANCE(
     t.geography,
     ST_GEOGPOINT(-43.35, -21.76)
-  ) < 10000
+  ) < 15000
   AND f.hours <= 168
 GROUP BY
   t.init_time,
