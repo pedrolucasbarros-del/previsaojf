@@ -1,4 +1,6 @@
 import json
+import os
+from datetime import datetime, timezone
 from google.cloud import bigquery
 
 client = bigquery.Client.from_service_account_json("chave_conta_servico.json")
@@ -49,5 +51,33 @@ resultados = [dict(row) for row in query_job]
 
 with open("previsao_jf.json", "w", encoding="utf-8") as f:
     json.dump(resultados, f, ensure_ascii=False, indent=2)
+
+# Atualiza histórico resumido de rodadas (mantém as últimas 30 rodadas)
+if resultados:
+    init_time = resultados[0]["init_time"]
+    prox24 = resultados[:24]
+    temps24 = [r["temp_c"] for r in prox24 if r["temp_c"] is not None]
+    chuva24 = round(sum((r["chuva_mm"] or 0) for r in prox24), 1)
+    entrada_hist = {
+        "init_time": init_time,
+        "salvo_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "min_24h": min(temps24) if temps24 else None,
+        "max_24h": max(temps24) if temps24 else None,
+        "chuva_24h": chuva24,
+    }
+
+    historico = []
+    if os.path.exists("historico.json"):
+        try:
+            with open("historico.json", "r", encoding="utf-8") as f:
+                historico = json.load(f)
+        except Exception:
+            historico = []
+
+    if not historico or historico[0].get("init_time") != init_time:
+        historico.insert(0, entrada_hist)
+        historico = historico[:30]
+        with open("historico.json", "w", encoding="utf-8") as f:
+            json.dump(historico, f, ensure_ascii=False, indent=2)
 
 print(f"Arquivo previsao_jf.json gerado com {len(resultados)} registros.")
