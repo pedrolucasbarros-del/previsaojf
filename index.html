@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previsão Juiz de Fora — WeatherNext 3</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 780px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    .sub { color: #6b7280; margin-top: 0; font-size: 0.95rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-top: 1.5rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th { background: #2563eb; color: #fff; }
+    tr:last-child td { border-bottom: none; }
+    .erro { color: #b91c1c; background: #fee2e2; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Previsão — Juiz de Fora (MG)</h1>
+  <p class="sub" id="atualizacao">Carregando dados do modelo WeatherNext 3...</p>
+
+  <table id="tabela" style="display:none;">
+    <thead>
+      <tr>
+        <th>Data / Hora</th>
+        <th>Temperatura</th>
+        <th>Faixa (p10 – p90)</th>
+        <th>Ponto de Orvalho</th>
+      </tr>
+    </thead>
+    <tbody id="corpo-tabela"></tbody>
+  </table>
+
+  <div id="erro" class="erro" style="display:none;"></div>
+
+  <script>
+    fetch("previsao_jf.json?v=" + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error("Arquivo previsao_jf.json ainda não foi gerado.");
+        return res.json();
+      })
+      .then((dados) => {
+        if (!dados.length) throw new Error("Nenhum dado encontrado para Juiz de Fora.");
+        document.getElementById("atualizacao").textContent =
+          "Última rodada do modelo (init_time): " + dados[0].init_time;
+
+        const corpo = document.getElementById("corpo-tabela");
+        dados.forEach((item) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${item.forecast_time}</td>
+            <td><strong>${item.temp_c ?? "-"} °C</strong></td>
+            <td>${item.temp_p10_c ?? "-"} °C a ${item.temp_p90_c ?? "-"} °C</td>
+            <td>${item.orvalho_c ?? "-"} °C</td>
+          `;
+          corpo.appendChild(tr);
+        });
+        document.getElementById("tabela").style.display = "table";
+      })
+      .catch((err) => {
+        document.getElementById("atualizacao").textContent = "";
+        const divErro = document.getElementById("erro");
+        divErro.textContent = err.message;
+        divErro.style.display = "block";
+      });
+  </script>
+</body>
+</html>
