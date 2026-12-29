@@ -18,7 +18,8 @@ SELECT
   ROUND(AVG(f.temperature_2m_mean) - 273.15, 1) AS temp_c,
   ROUND(AVG(f.temperature_2m_p10) - 273.15, 1) AS temp_p10_c,
   ROUND(AVG(f.temperature_2m_p90) - 273.15, 1) AS temp_p90_c,
-  ROUND(AVG(f.dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c
+  ROUND(AVG(f.dewpoint_temperature_2m_mean) - 273.15, 1) AS orvalho_c,
+  ROUND(AVG(f.wind_speed_10m_mean) * 3.6, 1) AS vento_kmh
 FROM
   `{TABELA_WEATHERNEXT}` AS t,
   t.forecast AS f,
