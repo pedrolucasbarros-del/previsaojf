@@ -89,7 +89,6 @@ header {
 
 .action-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Alertas */
 .alerts-wrap { display: grid; gap: 8px; margin-bottom: 16px; }
 
 .alert-banner {
@@ -106,7 +105,6 @@ header {
   background: var(--danger-bg);
 }
 
-/* Abas */
 .tabs {
   display: flex;
   flex-wrap: wrap;
