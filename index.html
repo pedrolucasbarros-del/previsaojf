@@ -39,7 +39,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .title h1 {
@@ -62,6 +62,47 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
+    }
+
+    /* Abas */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: #111827;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #374151;
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     .grid-cards {
@@ -172,6 +213,60 @@
       font-size: 0.78rem;
     }
 
+    /* Resumo em texto */
+    .text-summary-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .text-day-card {
+      background: #161f33;
+      border: 1px solid #243047;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .text-day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .text-day-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      color: #f8fafc;
+    }
+
+    .text-day-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+    }
+
+    .pill.rain {
+      background: rgba(96, 165, 250, 0.16);
+      color: #93c5fd;
+    }
+
+    .text-day-body {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
     .charts-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -252,118 +347,138 @@
       <div class="badge" id="badge-rodada">WeatherNext 3 (0.1°)</div>
     </header>
 
-    <!-- Cards de destaque -->
-    <div class="grid-cards">
-      <div class="card">
-        <div class="card-label">Temperatura (Próx. Hora)</div>
-        <div class="card-value" id="card-temp">-- °C</div>
-        <div class="card-sub" id="card-temp-faixa">Provável: --</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Máxima / Mínima (24h)</div>
-        <div class="card-value" id="card-max-min">-- / --</div>
-        <div class="card-sub" id="card-sensacao">Sensação aprox.: -- °C</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Chuva Acumulada (24h)</div>
-        <div class="card-value" id="card-chuva" style="color: var(--rain);">-- mm</div>
-        <div class="card-sub" id="card-chuva-p90">Máx. provável: -- mm</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Umidade Estimada</div>
-        <div class="card-value" id="card-umidade">-- %</div>
-        <div class="card-sub" id="card-orvalho">Orvalho: -- °C</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Vento Médio (10m)</div>
-        <div class="card-value" id="card-vento">-- km/h</div>
-        <div class="card-sub" id="card-vento-p90">Rajada provável: -- km/h</div>
-      </div>
-    </div>
+    <!-- Navegação por abas -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="abrirAba('painel', this)">Painel Completo</button>
+      <button class="tab-btn" onclick="abrirAba('resumo-texto', this)">Resumo em Texto (Dia a Dia)</button>
+    </nav>
 
-    <!-- Resumo por dia -->
-    <div class="card" style="margin-bottom: 24px;">
-      <div class="section-title">
-        Resumo Diário
-        <span>Mínima, máxima, acumulado de chuva e vento médio por dia (BRT)</span>
+    <!-- ABA 1: Painel Completo -->
+    <div id="aba-painel" class="tab-panel active">
+      <!-- Cards de destaque -->
+      <div class="grid-cards">
+        <div class="card">
+          <div class="card-label">Temperatura (Próx. Hora)</div>
+          <div class="card-value" id="card-temp">-- °C</div>
+          <div class="card-sub" id="card-temp-faixa">Provável: --</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Máxima / Mínima (24h)</div>
+          <div class="card-value" id="card-max-min">-- / --</div>
+          <div class="card-sub" id="card-sensacao">Sensação aprox.: -- °C</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Chuva Acumulada (24h)</div>
+          <div class="card-value" id="card-chuva" style="color: var(--rain);">-- mm</div>
+          <div class="card-sub" id="card-chuva-p90">Máx. provável: -- mm</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Umidade Estimada</div>
+          <div class="card-value" id="card-umidade">-- %</div>
+          <div class="card-sub" id="card-orvalho">Orvalho: -- °C</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Vento Médio (10m)</div>
+          <div class="card-value" id="card-vento">-- km/h</div>
+          <div class="card-sub" id="card-vento-p90">Rajada provável: -- km/h</div>
+        </div>
       </div>
-      <div class="days-grid" id="resumo-dias"></div>
-    </div>
 
-    <!-- Gráfico de Temperatura -->
-    <div class="charts-grid">
+      <!-- Resumo por dia -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="section-title">
+          Resumo Diário
+          <span>Mínima, máxima, acumulado de chuva e vento médio por dia (BRT)</span>
+        </div>
+        <div class="days-grid" id="resumo-dias"></div>
+      </div>
+
+      <!-- Gráfico de Temperatura -->
+      <div class="charts-grid">
+        <div class="card">
+          <div class="section-title">
+            Temperatura Prevista (°C)
+            <span>Linha laranja = média prevista • Faixa sombreada = variação provável (80% de chance)</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="graficoTemp"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Precipitação -->
+      <div class="charts-grid">
+        <div class="card">
+          <div class="section-title">
+            Precipitação Prevista (mm/hora)
+            <span>Azul = chuva média prevista • Roxo = máximo provável (cenário mais chuvoso)</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="graficoChuva"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos de Umidade e Vento -->
+      <div class="charts-grid two-col">
+        <div class="card">
+          <div class="section-title">
+            Umidade Relativa Estimada (%)
+            <span>Calculada por temperatura e ponto de orvalho</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="graficoUmidade"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">
+            Vento Previsto (km/h)
+            <span>Média e rajada mais forte provável a 10 metros</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="graficoVento"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela detalhada -->
       <div class="card">
         <div class="section-title">
-          Temperatura Prevista (°C)
-          <span>Linha laranja = média prevista • Faixa sombreada = variação provável (80% de chance)</span>
+          Previsão Detalhada Hora a Hora
+          <span>Horário local de Brasília (BRT)</span>
         </div>
-        <div class="chart-wrap">
-          <canvas id="graficoTemp"></canvas>
+        <div class="legend-box">
+          <strong>Como ler as faixas prováveis:</strong> O modelo simula dezenas de cenários para cada hora. A <strong>Mín. – Máx. Provável</strong> mostra o intervalo onde há <strong>80% de chance</strong> da temperatura ficar. Já <strong>Chuva Máx. Provável</strong> e <strong>Rajada Provável</strong> indicam o limite superior esperado (cenário mais chuvoso ou de vento mais forte).
         </div>
-      </div>
-    </div>
-
-    <!-- Gráfico de Precipitação -->
-    <div class="charts-grid">
-      <div class="card">
-        <div class="section-title">
-          Precipitação Prevista (mm/hora)
-          <span>Azul = chuva média prevista • Roxo = máximo provável (cenário mais chuvoso)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="graficoChuva"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <!-- Gráficos de Umidade e Vento -->
-    <div class="charts-grid two-col">
-      <div class="card">
-        <div class="section-title">
-          Umidade Relativa Estimada (%)
-          <span>Calculada por temperatura e ponto de orvalho</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="graficoUmidade"></canvas>
-        </div>
-      </div>
-      <div class="card">
-        <div class="section-title">
-          Vento Previsto (km/h)
-          <span>Média e rajada mais forte provável a 10 metros</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="graficoVento"></canvas>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora (BRT)</th>
+                <th>Temp.</th>
+                <th title="Intervalo com 80% de chance da temperatura real ficar entre esses valores">Mín – Máx Provável</th>
+                <th>Chuva Média</th>
+                <th title="Volume máximo provável no cenário mais chuvoso">Chuva Máx. Provável</th>
+                <th>Umidade</th>
+                <th>Orvalho</th>
+                <th>Vento</th>
+                <th title="Vento mais forte provável no cenário de maior intensidade">Rajada Provável</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-corpo"></tbody>
+          </table>
         </div>
       </div>
     </div>
 
-    <!-- Tabela detalhada -->
-    <div class="card">
-      <div class="section-title">
-        Previsão Detalhada Hora a Hora
-        <span>Horário local de Brasília (BRT)</span>
-      </div>
-      <div class="legend-box">
-        <strong>Como ler as faixas prováveis:</strong> O modelo simula dezenas de cenários para cada hora. A <strong>Mín. – Máx. Provável</strong> mostra o intervalo onde há <strong>80% de chance</strong> da temperatura ficar. Já <strong>Chuva Máx. Provável</strong> e <strong>Rajada Provável</strong> indicam o limite superior esperado (cenário mais chuvoso ou de vento mais forte).
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Data / Hora (BRT)</th>
-              <th>Temp.</th>
-              <th title="Intervalo com 80% de chance da temperatura real ficar entre esses valores">Mín – Máx Provável</th>
-              <th>Chuva Média</th>
-              <th title="Volume máximo provável no cenário mais chuvoso">Chuva Máx. Provável</th>
-              <th>Umidade</th>
-              <th>Orvalho</th>
-              <th>Vento</th>
-              <th title="Vento mais forte provável no cenário de maior intensidade">Rajada Provável</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-corpo"></tbody>
-        </table>
+    <!-- ABA 2: Resumo em Texto -->
+    <div id="aba-resumo-texto" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          Previsão em Texto — Dia a Dia
+          <span>Resumo automático gerado a partir dos dados horários do WeatherNext 3</span>
+        </div>
+        <div class="text-summary-list" id="resumo-texto-lista"></div>
       </div>
     </div>
 
@@ -373,6 +488,13 @@
   </div>
 
   <script>
+    function abrirAba(id, btn) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("aba-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
     function parseDataSegura(str) {
       if (!str) return null;
       let s = String(str).trim().replace(" ", "T");
@@ -393,6 +515,16 @@
       });
     }
 
+    function apenasHoraBRT(str) {
+      const d = parseDataSegura(str);
+      if (!d) return "--:--";
+      return d.toLocaleTimeString("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
     function chaveDiaBRT(str) {
       const d = parseDataSegura(str);
       if (!d) return "Dia";
@@ -401,6 +533,17 @@
         weekday: "short",
         day: "2-digit",
         month: "2-digit"
+      });
+    }
+
+    function tituloDiaLongoBRT(str) {
+      const d = parseDataSegura(str);
+      if (!d) return "Dia";
+      return d.toLocaleDateString("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        weekday: "long",
+        day: "2-digit",
+        month: "long"
       });
     }
 
@@ -417,6 +560,52 @@
       const e = (umid / 100) * 6.105 * Math.exp((17.27 * tempC) / (237.7 + tempC));
       const ws = (ventoKmh ?? 0) / 3.6;
       return (tempC + 0.33 * e - 0.70 * ws - 4.00).toFixed(1);
+    }
+
+    function gerarTextoDia(lista) {
+      const minObj = lista.reduce((a, b) => (b.temp_c < a.temp_c ? b : a));
+      const maxObj = lista.reduce((a, b) => (b.temp_c > a.temp_c ? b : a));
+      const minT = minObj.temp_c.toFixed(1);
+      const maxT = maxObj.temp_c.toFixed(1);
+      const horaMin = apenasHoraBRT(minObj.forecast_time);
+      const horaMax = apenasHoraBRT(maxObj.forecast_time);
+
+      const chuvaTotal = lista.reduce((s, x) => s + (x.chuva_mm ?? 0), 0);
+      const chuvaP90Total = lista.reduce((s, x) => s + (x.chuva_p90_mm ?? 0), 0);
+      const picoChuvaObj = lista.reduce((a, b) => ((b.chuva_mm ?? 0) > (a.chuva_mm ?? 0) ? b : a));
+
+      const umidades = lista.map(x => calcularUmidade(x.temp_c, x.orvalho_c)).filter(v => v != null);
+      const umidMed = umidades.length ? Math.round(umidades.reduce((a, b) => a + b, 0) / umidades.length) : null;
+
+      const ventoMed = (lista.reduce((s, x) => s + (x.vento_kmh ?? 0), 0) / lista.length).toFixed(1);
+      const rajadaMax = Math.max(...lista.map(x => x.vento_p90_kmh ?? x.vento_kmh ?? 0)).toFixed(1);
+
+      let fraseChuva = "";
+      if (chuvaTotal < 0.2) {
+        fraseChuva = chuvaP90Total >= 1
+          ? `A expectativa é de tempo praticamente seco, mas no cenário mais úmido ainda pode ocorrer até ${chuvaP90Total.toFixed(1)} mm de chuva isolada.`
+          : `Não há previsão de chuva significativa ao longo do período.`;
+      } else if (chuvaTotal < 5) {
+        fraseChuva = `Há previsão de chuva fraca, acumulando cerca de ${chuvaTotal.toFixed(1)} mm (com chance de até ${chuvaP90Total.toFixed(1)} mm no cenário mais chuvoso), especialmente perto de ${apenasHoraBRT(picoChuvaObj.forecast_time)}.`;
+      } else if (chuvaTotal < 20) {
+        fraseChuva = `O dia tem previsão de chuva moderada, com acumulado estimado em ${chuvaTotal.toFixed(1)} mm (máx. provável de ${chuvaP90Total.toFixed(1)} mm) e pico previsto por volta de ${apenasHoraBRT(picoChuvaObj.forecast_time)}.`;
+      } else {
+        fraseChuva = `Atenção para chuva forte ao longo do dia: acumulado estimado de ${chuvaTotal.toFixed(1)} mm, podendo chegar a ${chuvaP90Total.toFixed(1)} mm no cenário mais chuvoso, com maior intensidade próxima a ${apenasHoraBRT(picoChuvaObj.forecast_time)}.`;
+      }
+
+      const fraseVento = Number(ventoMed) < 12
+        ? `Os ventos devem soprar fracos, em média ${ventoMed} km/h, com rajadas prováveis de até ${rajadaMax} km/h.`
+        : `Os ventos ficam moderados a fortes, com média de ${ventoMed} km/h e rajadas prováveis de até ${rajadaMax} km/h.`;
+
+      const fraseUmid = umidMed != null ? ` A umidade relativa média gira em torno de ${umidMed}%.` : "";
+
+      return {
+        texto: `A temperatura varia entre ${minT} °C (por volta de ${horaMin}) e ${maxT} °C (próximo de ${horaMax}). ${fraseChuva} ${fraseVento}${fraseUmid}`,
+        minT,
+        maxT,
+        chuvaTotal: chuvaTotal.toFixed(1),
+        ventoMed
+      };
     }
 
     async function carregarDados() {
@@ -449,7 +638,7 @@
         document.getElementById("card-vento").textContent = p.vento_kmh != null ? `${p.vento_kmh} km/h` : "--";
         document.getElementById("card-vento-p90").textContent = p.vento_p90_kmh != null ? `Rajada provável: ${p.vento_p90_kmh} km/h` : "--";
 
-        // Resumo por dia
+        // Agrupa por dia
         const grupos = {};
         dados.forEach(d => {
           const k = chaveDiaBRT(d.forecast_time);
@@ -457,6 +646,7 @@
           grupos[k].push(d);
         });
 
+        // Cards compactos de resumo
         document.getElementById("resumo-dias").innerHTML = Object.entries(grupos).map(([dia, lista]) => {
           const ts = lista.map(x => x.temp_c);
           const minT = Math.min(...ts).toFixed(1);
@@ -470,6 +660,25 @@
               <div class="day-rain">Chuva: ${ch} mm</div>
               <div class="day-wind">Vento: ${vMed} km/h</div>
             </div>
+          `;
+        }).join("");
+
+        // Resumo em texto (aba 2)
+        document.getElementById("resumo-texto-lista").innerHTML = Object.values(grupos).map(lista => {
+          const titulo = tituloDiaLongoBRT(lista[0].forecast_time);
+          const info = gerarTextoDia(lista);
+          return `
+            <article class="text-day-card">
+              <div class="text-day-header">
+                <div class="text-day-title">${titulo}</div>
+                <div class="text-day-badges">
+                  <span class="pill">${info.minT}°C a ${info.maxT}°C</span>
+                  <span class="pill rain">Chuva: ${info.chuvaTotal} mm</span>
+                  <span class="pill">Vento: ${info.ventoMed} km/h</span>
+                </div>
+              </div>
+              <p class="text-day-body">${info.texto}</p>
+            </article>
           `;
         }).join("");
 
