@@ -4,8 +4,8 @@ from google.cloud import bigquery
 # Usa a chave JSON criada temporariamente pelo GitHub Actions
 client = bigquery.Client.from_service_account_json("chave_conta_servico.json")
 
-# ⚠️ Substitua YOUR_PROJECT_ID.YOUR_DATASET_ID pelo ID real recebido por e-mail
-TABELA_WEATHERNEXT = "YOUR_PROJECT_ID.YOUR_DATASET_ID.weathernext_3_0_0_0p05deg"
+# Dataset vinculado ao projeto previsao-jf via Analytics Hub
+TABELA_WEATHERNEXT = "previsao-jf.weathernext_3.weathernext_3_0_0_0p05deg"
 
 QUERY = f"""
 SELECT
