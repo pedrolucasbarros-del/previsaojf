@@ -1,17 +1,17 @@
 {
-  "amostras": 104,
-  "mae_temp": 0.75,
-  "bias_temp": -0.02,
-  "calibracao_p10_p90_pct": 41.3,
+  "amostras": 135,
+  "mae_temp": 0.7,
+  "bias_temp": -0.11,
+  "calibracao_p10_p90_pct": 44.4,
   "chuva": {
     "hits": 0,
     "false_alarms": 0,
     "misses": 0,
-    "correct_neg": 104
+    "correct_neg": 135
   },
   "degradacao_mae": {
-    "24h": 0.74,
-    "48h": 0.78,
+    "24h": 0.7,
+    "48h": 0.7,
     "72h+": null
   }
 }
